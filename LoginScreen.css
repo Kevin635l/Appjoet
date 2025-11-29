@@ -1,0 +1,198 @@
+/* Login Screen - Fondo negro */
+.login-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: #000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px;
+  overflow: hidden;
+}
+
+/* Logo posicionado arriba */
+.login-logo {
+  margin-top: 100px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.login-logo.positioned {
+  opacity: 1;
+}
+
+.login-logo img {
+  max-width: 180px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Contenedor de botones */
+.login-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+  max-width: 400px;
+  margin-top: 60px;
+}
+
+/* Botones base */
+.btn {
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  /* Animación inicial: oculto */
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Animación staggered para botones visibles */
+.login-buttons.visible .btn {
+  animation: slideInUp 0.4s ease forwards;
+}
+
+/* Botón primario - Iniciar Sesión */
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Botón Google */
+.btn-google {
+  background-color: #ffffff;
+  color: #333333;
+  border: 1px solid #e0e0e0;
+  font-weight: 600;
+}
+
+.btn-google:hover {
+  background-color: #f8f9fa;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn-google:active {
+  transform: translateY(0);
+}
+
+.google-icon {
+  flex-shrink: 0;
+}
+
+/* Botón link - Crear Cuenta */
+.btn-link {
+  background: transparent;
+  color: #a0a0a0;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 24px;
+  border: none;
+}
+
+.btn-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-link:active {
+  transform: scale(0.98);
+}
+
+/* Animación slide-in desde abajo */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive para tablets */
+@media (max-width: 768px) {
+  .login-logo {
+    margin-top: 80px;
+  }
+
+  .login-logo img {
+    max-width: 160px;
+  }
+
+  .login-buttons {
+    max-width: 360px;
+    margin-top: 50px;
+  }
+
+  .btn {
+    font-size: 15px;
+    padding: 15px 22px;
+  }
+}
+
+/* Responsive para móviles */
+@media (max-width: 480px) {
+  .login-screen {
+    padding: 0 20px;
+  }
+
+  .login-logo {
+    margin-top: 60px;
+  }
+
+  .login-logo img {
+    max-width: 140px;
+  }
+
+  .login-buttons {
+    max-width: 100%;
+    margin-top: 40px;
+    gap: 18px;
+  }
+
+  .btn {
+    font-size: 14px;
+    padding: 14px 20px;
+  }
+
+  .btn-link {
+    font-size: 13px;
+  }
+}
+
+/* Soporte para dispositivos muy pequeños */
+@media (max-width: 360px) {
+  .login-logo img {
+    max-width: 120px;
+  }
+
+  .btn {
+    padding: 12px 18px;
+  }
+}
